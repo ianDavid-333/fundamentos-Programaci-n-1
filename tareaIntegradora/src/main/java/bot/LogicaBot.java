@@ -75,14 +75,9 @@ public class LogicaBot {
                         
                         return mensajeMenu("Lo siento, el inventario esta lleno.\n",1);
                     }
-                    
                     posicion = 1;
                     return "Has elegido la opcion de agregar un producto \n\n Por favor escribe el nombre del producto:";
- 
-                    
-                    
                 }
-
                 if (mensaje.equals("2")) {
                     return mostrarInventario();
                 }
@@ -101,9 +96,6 @@ public class LogicaBot {
                     posicion=100;
                     return "Fue un gusto poder ayudarte, si necesitas algo mas de mi solo enviame un hola o solicita el menu, ¡Hasta pronto :3!  ";
                 }
-                
-                
-
                 return mensajeMenu("Opción no válida.",1);
                 
 //---------------+|El caso 1 es el que sigue el proceso de agregar un producto|+----------
@@ -195,7 +187,7 @@ public class LogicaBot {
                             posicion = 0;
 
                             return mensajeMenu("No hay suficientes piezas. Solo quedan "
-                                    + existencias[indiceVenta],1);
+                                    + existencias[indiceVenta]+" piezas",1);
                         }
 
                         existencias[indiceVenta] -= cantidad;
@@ -213,12 +205,12 @@ public class LogicaBot {
                     
         }
 
-        return "Error.";
-    }
+        return "Error. Que paso para que diera error?!?";
+    }// fin de la clase responder
 
-    //---------------+|Mrtodos|+----------
+//---------------+|Mrtodos|+----------
 
-    //---------------+|Se encarga de mostrar el inventario|+----------
+//---------------+|Se encarga de mostrar el inventario|+----------
     public String mostrarInventario() {
 
         if (cantidadDeProductos == 0) {
@@ -273,10 +265,10 @@ public class LogicaBot {
             }
         }
 
-        return mensajeMenu("---+| REPORTE DE NUESTRO INVENTARIO |+---\n\n"
+        return mensajeMenu("| REPORTE DE NUESTRO INVENTARIO |\n\n"
                 + "El valor total del inventario: $"+ valorTotal
                 + "\n\nEl roducto mas caro es: "+ productos[productoMasCaro]
-                + "\nPrecio: $"+ precios[productoMasCaro]+
+                + "\nSu precio es: $"+ precios[productoMasCaro]+
                 "\n\n¿En que mas puedo ayudarte?",1);
     }
 
